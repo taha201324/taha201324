@@ -1,0 +1,17 @@
+{
+  "type": "normal",
+  "fileName": "profile-tia-purple.svg",
+  "backgroundColor": "#0B0B14",
+  "foregroundColor": "#EEE9FF",
+  "strongColor": "#FFFFFF",
+  "weakColor": "#A99EC8",
+  "radarColor": "#7B5CFF",
+  "growingAnimation": true,
+  "contribColors": [
+    "#171326",
+    "#33245F",
+    "#5940A8",
+    "#8B6EFF",
+    "#C8B4FF"
+  ]
+}
