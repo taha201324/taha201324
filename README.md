@@ -60,13 +60,16 @@
       <sub>WEB · SCIENCE · EDUCATION</sub>
     </td>
     <td width="50%" valign="top">
-      <h3>🧭 TIA QuickClick Pro</h3>
-      <p>A Windows desktop utility built around network diagnostics, time synchronization, browser workflows, a Persian interface, and a documented test suite.</p>
-      <p><a href="https://github.com/taha201324/TIA-CLICK-">Explore the project ↗</a></p>
-      <sub>PYTHON · WINDOWS · PLAYWRIGHT</sub>
+      <h3>🧠 Offline AI experiments</h3>
+      <p>Exploring compact language models, Persian text processing, local inference, and retrieval workflows.</p>
+      <sub>PYTHON · MACHINE LEARNING · RAG</sub>
     </td>
   </tr>
 </table>
+
+## Support the work
+
+If this portfolio or one of the projects is useful to you, consider starring this repository. A thoughtful issue, bug report, or project suggestion is just as welcome.
 
 ## On my workbench
 
