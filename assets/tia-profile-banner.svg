@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Taha - Software Developer</title>
+  <desc id="desc">A dark futuristic banner with purple animated orbital lines and a TIA monogram.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090912"/>
+      <stop offset="0.55" stop-color="#121027"/>
+      <stop offset="1" stop-color="#090912"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C8B4FF"/>
+      <stop offset="0.55" stop-color="#8D70FF"/>
+      <stop offset="1" stop-color="#6B4AFF"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#7B5CFF" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#7B5CFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#B6A5FF" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="24" fill="url(#grid)"/>
+  <circle cx="930" cy="150" r="250" fill="url(#glow)"/>
+  <circle cx="1110" cy="35" r="150" fill="url(#glow)" opacity=".55"/>
+  <g fill="none" stroke="url(#violet)" stroke-linecap="round" opacity=".68">
+    <ellipse cx="950" cy="160" rx="205" ry="76" stroke-width="2" transform="rotate(-20 950 160)">
+      <animateTransform attributeName="transform" type="rotate" from="-20 950 160" to="340 950 160" dur="32s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="950" cy="160" rx="160" ry="112" stroke-width="1.5" transform="rotate(55 950 160)">
+      <animateTransform attributeName="transform" type="rotate" from="55 950 160" to="-305 950 160" dur="42s" repeatCount="indefinite"/>
+    </ellipse>
+    <path d="M770 240 C850 80 1030 70 1135 190" stroke-width="1.2" stroke-dasharray="5 12">
+      <animate attributeName="stroke-dashoffset" from="0" to="-170" dur="9s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <g transform="translate(930 160)" filter="url(#softGlow)">
+    <circle r="70" fill="#100D23" stroke="url(#violet)" stroke-width="2.5"/>
+    <circle r="58" fill="none" stroke="#C8B4FF" stroke-opacity=".22" stroke-width="1" stroke-dasharray="2 7"/>
+    <path d="M-30 -27H30M0 -27V31M-23 31H23" fill="none" stroke="url(#violet)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="39" cy="-42" r="5" fill="#E5DCFF"><animate attributeName="opacity" values=".25;1;.25" dur="2.4s" repeatCount="indefinite"/></circle>
+  </g>
+  <g fill="#C8B4FF" opacity=".9">
+    <circle cx="730" cy="72" r="2"><animate attributeName="opacity" values=".2;1;.2" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="1080" cy="265" r="3"><animate attributeName="opacity" values="1;.2;1" dur="4s" repeatCount="indefinite"/></circle>
+    <circle cx="1150" cy="95" r="2"/><circle cx="810" cy="275" r="2"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="78" y="116" fill="#C8B4FF" font-size="17" font-weight="700" letter-spacing="5">HELLO, WORLD</text>
+    <text x="74" y="183" fill="#FFFFFF" font-size="58" font-weight="800" letter-spacing="-1">I'm Taha.</text>
+    <text x="78" y="224" fill="#D8D1F2" font-size="22" font-weight="500">Software Developer · Python · Flutter · AI</text>
+    <rect x="78" y="254" width="280" height="2" rx="1" fill="url(#violet)"/>
+    <rect x="78" y="254" width="75" height="2" rx="1" fill="#FFFFFF">
+      <animate attributeName="x" values="78;283;78" dur="5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>
