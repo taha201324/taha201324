@@ -9,6 +9,7 @@ on:
       - main
     paths:
       - ".github/workflows/profile-visuals.yml"
+      - ".github/profile-3d.json"
 
 permissions:
   contents: write
@@ -30,17 +31,18 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: .github/profile-3d.json
 
       - name: Generate contribution snake
         uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+            dist/github-contribution-grid-snake.svg?color_snake=%237B5CFF&color_dots=%23F7F4FF,%23EAE3FF,%23C8B4FF,%239B83FF,%237B5CFF
+            dist/github-contribution-grid-snake-dark.svg?color_snake=%23FFFFFF&color_dots=%23110E1E,%2333225F,%235940A8,%238B6EFF,%23C8B4FF
 
       - name: Commit generated visuals
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: update animated GitHub profile visuals"
+          commit_message: "chore: update animated profile visuals"
           file_pattern: "profile-3d-contrib/*.svg dist/*.svg"
