@@ -41,8 +41,18 @@ jobs:
             dist/github-contribution-grid-snake.svg?color_snake=%237B5CFF&color_dots=%23F7F4FF,%23EAE3FF,%23C8B4FF,%239B83FF,%237B5CFF
             dist/github-contribution-grid-snake-dark.svg?color_snake=%23FFFFFF&color_dots=%23110E1E,%2333225F,%235940A8,%238B6EFF,%23C8B4FF
 
-      - name: Commit generated visuals
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: update animated profile visuals"
-          file_pattern: "profile-3d-contrib/*.svg dist/*.svg"
+      - name: Commit and push generated visuals
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile-3d-contrib/*.svg dist/*.svg
+          if git diff --cached --quiet; then
+            echo "No profile visuals changed."
+            exit 0
+          fi
+          git commit -m "chore: update animated profile visuals"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
