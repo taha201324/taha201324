@@ -27,8 +27,8 @@ I build software across browser-based 3D worlds, operating-system experiments, l
 </td></tr></table>
 
 ## A little dimension
-<p align="center"><a href="https://taha201324.github.io/taha201324/"><img src="./assets/profile-3d-preview.svg" alt="Launch the interactive Tia 3D dimensional experience" width="100%"/></a></p>
-<p align="center"><a href="https://taha201324.github.io/taha201324/"><strong>ENTER THE 3D EXPERIENCE ↗</strong></a> · Drag to orbit · Scroll to zoom · Select a node to explore</p>
+<p align="center"><a href="https://rawcdn.githack.com/taha201324/taha201324/main/profile-3d/index.html"><img src="./assets/profile-3d-preview.svg" alt="Launch the interactive Tia 3D dimensional experience" width="100%"/></a></p>
+<p align="center"><a href="https://rawcdn.githack.com/taha201324/taha201324/main/profile-3d/index.html"><strong>ENTER THE 3D EXPERIENCE ↗</strong></a> · Drag to orbit · Scroll to zoom · Select a node to explore</p>
 
 ## Tools and technologies
 <p align="center"><img src="https://skillicons.dev/icons?i=python,js,dart,flutter,html,css,pytorch,threejs,fastapi,git,github,linux,vscode&theme=dark" alt="Python, JavaScript, Dart, Flutter, HTML, CSS, PyTorch, Three.js, FastAPI, Git, GitHub, Linux and VS Code"/></p>
