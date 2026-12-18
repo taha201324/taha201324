@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Taha T emblem</title>
+  <defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e4dcff"/><stop offset=".5" stop-color="#9c7aff"/><stop offset="1" stop-color="#6240dc"/></linearGradient><filter id="g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g filter="url(#g)" stroke-linejoin="round"><path d="M70 154L112 108H400L442 154H326V353L256 421L186 353V154Z" fill="#17102e" stroke="#7651ef" stroke-width="12"/><path d="M94 150H418L393 125H119Z" fill="url(#v)"/><path d="M186 171H230V338L186 382Z" fill="url(#v)"/><path d="M282 171H326V338L282 382Z" fill="#8d68ff"/><path d="M186 171H326V215H186Z" fill="url(#v)"/><path d="M320 260H375V306L326 353" fill="none" stroke="#e7ddff" stroke-width="13"/><circle cx="375" cy="260" r="16" fill="#eee7ff" stroke="#8a64ff" stroke-width="8"/></g>
+</svg>
