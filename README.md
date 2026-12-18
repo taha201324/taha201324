@@ -1,4 +1,4 @@
-<p align="center"><img src="./assets/taha-banner.svg" alt="TAHA | Independent Software Developer" width="100%" /></p>
+<p align="center"><img src="./assets/taha-banner.png" alt="TAHA | Independent Software Developer" width="100%" /></p>
 <h1 align="center">Hey, I'm Taha.</h1>
 <p align="center"><strong>Independent Software Developer</strong><br/>Python · JavaScript · Flutter · AI · Systems</p>
 <p align="center" dir="rtl">از ایده تا نرم‌افزار قابل اجرا؛ روی ابزارها، سیستم‌های هوشمند و تجربه‌های تعاملی کار می‌کنم.</p>
