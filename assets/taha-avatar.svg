@@ -1,29 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">Taha profile avatar</title>
-  <desc id="desc">A dark circular technology badge with a custom violet T emblem and subtle circuit details.</desc>
-  <defs>
-    <radialGradient id="bg"><stop stop-color="#24164b"/><stop offset=".62" stop-color="#100b22"/><stop offset="1" stop-color="#070710"/></radialGradient>
-    <linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e4dcff"/><stop offset=".5" stop-color="#9c7aff"/><stop offset="1" stop-color="#6240dc"/></linearGradient>
-    <filter id="g" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#bcaaff" stroke-opacity=".055"/></pattern>
-    <clipPath id="clip"><circle cx="256" cy="256" r="248"/></clipPath>
-  </defs>
-  <g clip-path="url(#clip)">
-    <rect width="512" height="512" fill="url(#bg)"/>
-    <rect width="512" height="512" fill="url(#grid)"/>
-    <circle cx="256" cy="256" r="218" fill="none" stroke="#9977ff" stroke-opacity=".4" stroke-width="2"/>
-    <circle cx="256" cy="256" r="189" fill="none" stroke="#bba7ff" stroke-opacity=".24" stroke-dasharray="3 10" stroke-width="2"/>
-    <path d="M40 118H112L135 141M472 118H400L377 141M40 394H112L135 371M472 394H400L377 371" fill="none" stroke="#9771ff" stroke-opacity=".65" stroke-width="2"/>
-    <g fill="#c8b4ff"><circle cx="135" cy="141" r="4"/><circle cx="377" cy="141" r="4"/><circle cx="135" cy="371" r="4"/><circle cx="377" cy="371" r="4"/></g>
-    <g filter="url(#g)" stroke-linejoin="round">
-      <path d="M104 175L137 139H375L408 175H312V328L256 382L200 328V175Z" fill="#17102e" stroke="#7651ef" stroke-width="9"/>
-      <path d="M124 170H388L369 151H143Z" fill="url(#v)"/>
-      <path d="M200 190H234V316L200 350Z" fill="url(#v)"/>
-      <path d="M278 190H312V316L278 350Z" fill="#8d68ff"/>
-      <path d="M200 190H312V224H200Z" fill="url(#v)"/>
-      <path d="M305 270H348V304L310 342" fill="none" stroke="#e7ddff" stroke-width="9"/>
-      <circle cx="348" cy="270" r="12" fill="#eee7ff" stroke="#8a64ff" stroke-width="6"/>
-    </g>
-  </g>
-  <circle cx="256" cy="256" r="248" fill="none" stroke="#bcaaff" stroke-opacity=".4" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="t d">
+<title id="t">Taha | 3D cube monogram</title><desc id="d">A clean violet three-dimensional cube emblem on a deep midnight background.</desc>
+<defs>
+ <radialGradient id="bg"><stop stop-color="#211944"/><stop offset="1" stop-color="#070711"/></radialGradient>
+ <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eee8ff"/><stop offset="1" stop-color="#9d7aff"/></linearGradient>
+ <linearGradient id="left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a88aff"/><stop offset="1" stop-color="#5a36d0"/></linearGradient>
+ <linearGradient id="right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c58e8"/><stop offset="1" stop-color="#29175e"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="17"/></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<g fill="none" stroke="#a98aff" stroke-opacity=".16"><circle cx="256" cy="256" r="205"/><circle cx="256" cy="256" r="174" stroke-dasharray="3 12"/><path d="M56 256H456M256 56V456"/></g>
+<ellipse cx="260" cy="382" rx="142" ry="28" fill="#8a5cff" opacity=".34" filter="url(#shadow)"/>
+<g stroke="#e9e1ff" stroke-opacity=".8" stroke-width="3" stroke-linejoin="round">
+<path d="M256 94L405 176L256 260L107 176Z" fill="url(#top)"/>
+<path d="M107 176L256 260V424L107 340Z" fill="url(#left)"/>
+<path d="M405 176L256 260V424L405 340Z" fill="url(#right)"/>
+</g>
+<path d="M256 94V260M107 176L256 260L405 176M256 260V424" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M193 158H319L300 179H236V218H277V240H214V179H193Z" fill="#fff" opacity=".94"/>
+<circle cx="420" cy="108" r="5" fill="#d9cbff"/><circle cx="91" cy="370" r="4" fill="#9d7aff"/>
 </svg>
