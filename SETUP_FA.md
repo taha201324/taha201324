@@ -1,56 +1,93 @@
-# راه‌اندازی پروفایل سه‌بعدی گیت‌هاب
+# راهنمای پروفایل GitHub طاها
 
-این بسته یک README شخصی‌سازی‌شده و یک GitHub Actions workflow دارد که دو تصویر را به‌صورت خودکار تولید و به‌روز می‌کند:
+این مخزن، صفحهٔ معرفی عمومی حساب `taha201324` و فایل‌های هویت بصری آن است.
 
-- تقویم مشارکت سه‌بعدی و متحرک
-- انیمیشن Snake روی نمودار مشارکت‌ها
-
-## ۱. ساخت مخزن پروفایل
-
-در GitHub یک مخزن **Public** بساز که نامش دقیقاً با نام کاربری GitHub تو یکی باشد. برای نمونه اگر نام کاربری `yourname` است، مخزن باید `yourname/yourname` باشد. این شرط GitHub برای نمایش Profile README است.
-
-## ۲. بارگذاری فایل‌ها
-
-محتویات این بسته را در ریشه همان مخزن قرار بده، به شکلی که ساختار زیر ایجاد شود:
+## فایل‌های اصلی
 
 ```text
 .
 ├── README.md
 ├── SETUP_FA.md
+├── README_SETUP.txt
 ├── assets/
-│   └── tia-profile-banner.svg
-└── .github/
-    └── workflows/
-        └── profile-visuals.yml
+│   ├── taha-avatar.svg
+│   ├── taha-banner.svg
+│   ├── taha-mark.svg
+│   └── tia-ai-architecture.svg
+├── dist/
+│   ├── github-contribution-grid-snake.svg
+│   └── github-contribution-grid-snake-dark.svg
+├── profile-3d-contrib/
+│   └── profile-tia-purple.svg
+└── .github/workflows/profile-visuals.yml
 ```
 
-## ۳. فعال‌کردن GitHub Actions
+## عکس پروفایل حساب
 
-در مخزن به مسیر زیر برو:
+طرح آواتار در `assets/taha-avatar.svg` و نشان شفاف در `assets/taha-mark.svg` ذخیره شده‌اند. نسخهٔ PNG آمادهٔ بارگذاری نیز جداگانه تحویل داده شده است.
 
-`Settings → Actions → General → Workflow permissions`
+برای اعمال PNG روی حساب:
 
-گزینه `Read and write permissions` را فعال و ذخیره کن. Workflow برای ثبت فایل‌های SVG تولیدشده به دسترسی نوشتن مخزن نیاز دارد.
+1. فایل PNG آواتار را از پیوست این گفتگو ذخیره کن.
+2. به [تنظیمات پروفایل GitHub](https://github.com/settings/profile) برو.
+3. در بخش تصویر پروفایل، گزینهٔ ویرایش یا تغییر تصویر را انتخاب و فایل PNG را بارگذاری کن.
 
-## ۴. اجرای اولیه
+تغییر عکس حساب GitHub از طریق README یا commit مخزن انجام نمی‌شود.
 
-به تب `Actions` برو، گردش‌کار `Update profile visuals` را باز کن و `Run workflow` را بزن.
+## بنر README
 
-پس از موفقیت، این فایل‌ها در مخزن ایجاد می‌شوند:
+بنر در ابتدای `README.md` قرار دارد و از مسیر `assets/taha-banner.svg` بارگذاری می‌شود. اندازهٔ طرح ۱۶۰۰×۵۰۰ است. در صورت جایگزینی، همین مسیر را حفظ کن تا لینک README نشکند.
 
-- `profile-3d-contrib/profile-season-animate.svg`
-- `dist/github-contribution-grid-snake.svg`
-- `dist/github-contribution-grid-snake-dark.svg`
+## انتخاب مخزن‌های برگزیده (Pins)
 
-README از همین مسیرهای محلی استفاده می‌کند. پس از تولید فایل‌ها، تصاویر در پروفایل نمایش داده می‌شوند.
+تنظیم Pinها از صفحهٔ پروفایل حساب انجام می‌شود، نه از مخزن README. پیشنهاد فعلی:
 
-## ۵. به‌روزرسانی خودکار
+1. [TIA CITY](https://github.com/taha201324/tia-city)
+2. [Tia AI](https://github.com/taha201324/Tia-AI)
+3. [Tia Lab](https://github.com/Tia-app/tia-lab.io)
+4. [TIA QuickClick Pro](https://github.com/taha201324/TIA-CLICK-)
 
-Workflow هر روز اجرا می‌شود و با هر تغییر در workflow هم می‌توان آن را دستی اجرا کرد. زمان زمان‌بندی بر مبنای UTC است.
+فعلاً چهار پروژهٔ مستندتر را نمایش بده؛ دو جای خالی بهتر از Pin کردن مخزن آزمایشی یا ناقص است.
 
-## نکته‌ها
+برای تنظیم، پروفایل GitHub را باز کن، `Customize your pins` را انتخاب کن و مخزن‌ها را به ترتیب بالا قرار بده.
 
-- این پروژه از `GITHUB_TOKEN` خودکار GitHub Actions استفاده می‌کند؛ نیازی به ساخت Personal Access Token یا قراردادن رمز در مخزن نیست.
-- اکشن‌های خارجی در فایل Workflow با شناسه commit ثابت شده‌اند تا به نسخه‌ای متغیر مانند `@latest` وابسته نباشند.
-- اولین اجرا باید دستی انجام شود تا SVGها ساخته شوند.
-- اگر مخزن شاخه اصلی‌اش `master` است، مقدار `main` در بخش `push.branches` را به `master` تغییر بده.
+## Bio پیشنهادی حساب
+
+```text
+Software Developer | Python · JavaScript · Flutter · AI
+Building apps, intelligent systems & interactive worlds.
+```
+
+برای تغییر آن، از [تنظیمات پروفایل](https://github.com/settings/profile) و بخش Bio استفاده کن.
+
+## توضیح کوتاه مخزن پروفایل
+
+در بخش About مخزن `taha201324/taha201324` این توضیح را قرار بده:
+
+```text
+Taha's developer portfolio: AI, systems, apps, and interactive science.
+```
+
+این فیلد و Bio حساب از فایل‌های مخزن جدا هستند و باید در رابط GitHub ذخیره شوند.
+
+## نمودارهای مشارکت
+
+Workflow موجود در `.github/workflows/profile-visuals.yml` هر روز نمودار سه‌بعدی مشارکت‌ها و انیمیشن Snake را به‌روز می‌کند. اجرای دستی نیز از مسیر زیر امکان‌پذیر است:
+
+`Repository → Actions → Generate profile visuals → Run workflow`
+
+مجوز `contents: write` در خود workflow تعریف شده است. برای اجرای آن نیازی به ساخت Personal Access Token یا قراردادن کلید شخصی در مخزن نیست.
+
+## تصاویر پروژه‌ها
+
+- Tia Lab از تصویر صفحهٔ اصلی واقعی خودش استفاده می‌کند.
+- نمودار Tia AI یک تصویر معماری است، نه اسکرین‌شات یک رابط کاربری.
+- تصاویر و گزارش‌های مرورگر TIA CITY از workflow مربوط به Visual QA قابل مشاهده‌اند: [GitHub Actions](https://github.com/taha201324/tia-city/actions/workflows/tia-city-visual-qa.yml).
+
+## نکته‌های نگهداری
+
+- فقط پروژه‌هایی را در بخش Featured نمایش بده که لینک، README و وضعیتشان بررسی شده باشد.
+- تصویرهای پروژه باید اسکرین‌شات واقعی یا نمودار معماری با برچسب روشن باشند؛ نمودار را به‌جای تصویر محصول جا نزن.
+- وضعیت تست‌ها را واقعی بنویس و نشان موفقیت را بدون اجرای موفق اضافه نکن.
+- هیچ توکن، رمز، کلید API، فایل پیکربندی خصوصی یا اطلاعات حساب را در مخزن عمومی قرار نده.
+- مخزن‌های قدیمی را صرفاً برای خلوت‌کردن صفحه حذف نکن؛ در صورت نیاز آن‌ها را Archive کن.
