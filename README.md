@@ -22,12 +22,13 @@ I build software across browser-based 3D worlds, operating-system experiments, l
 <a href="https://tia-app.github.io/tia-lab.io/"><img src="https://raw.githubusercontent.com/Tia-app/tia-lab.io/main/review-home-dark.png" alt="Tia Lab dark home page screenshot" width="100%"/></a>
 <h3><a href="https://github.com/Tia-app/tia-lab.io">03 / Tia Lab</a></h3><p>A Persian-first science and technology learning platform with interactive labs, simulations, charts, scientific explanations, and live 3D views.</p><sub>JAVASCRIPT · HTML · CSS · SCIENCE SIMULATIONS</sub><br/><a href="https://tia-app.github.io/tia-lab.io/">Open live site ↗</a> · <a href="https://github.com/Tia-app/tia-lab.io">Source code ↗</a>
 </td><td width="50%" valign="top">
-<a href="https://github.com/taha201324/tia-os"><img src="https://raw.githubusercontent.com/taha201324/tia-os/main/docs/screenshot.png" alt="Tia OS graphical desktop screenshot" width="100%"/></a>
+<a href="https://github.com/taha201324/tia-os"><img src="./assets/tia-os-desktop.png" alt="Real Tia OS desktop screenshot showing Files, Terminal, Settings and System Monitor" width="100%"/></a>
 <h3><a href="https://github.com/taha201324/tia-os">04 / Tia OS</a></h3><p>An independent 64-bit operating system written in C and Assembly. It boots through Limine and includes its own kernel, memory management, thread scheduling, an in-memory filesystem, shell, graphical desktop, and installer.</p><sub>C · x86_64 · ASSEMBLY · LIMINE</sub><br/><a href="https://github.com/taha201324/tia-os">Source code ↗</a> · <a href="https://github.com/taha201324/tia-os/blob/main/RELEASE-NOTES.md">Release notes ↗</a>
 </td></tr></table>
 
 ## A little dimension
-<p align="center"><img src="./assets/profile-3d-cube.svg" alt="Original three-dimensional violet cube artwork" width="100%"/></p>
+<p align="center"><a href="https://taha201324.github.io/taha201324/"><img src="./assets/profile-3d-preview.svg" alt="Launch the interactive Tia 3D dimensional experience" width="100%"/></a></p>
+<p align="center"><a href="https://taha201324.github.io/taha201324/"><strong>ENTER THE 3D EXPERIENCE ↗</strong></a> · Drag to orbit · Scroll to zoom · Select a node to explore</p>
 
 ## Tools and technologies
 <p align="center"><img src="https://skillicons.dev/icons?i=python,js,dart,flutter,html,css,pytorch,threejs,fastapi,git,github,linux,vscode&theme=dark" alt="Python, JavaScript, Dart, Flutter, HTML, CSS, PyTorch, Three.js, FastAPI, Git, GitHub, Linux and VS Code"/></p>

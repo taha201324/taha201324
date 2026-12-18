@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080713">
+<meta name="description" content="An interactive 3D space by Taha. Orbit, zoom and explore the dimensional core.">
+<title>Tia Dimension Lab | Taha</title>
+<style>
+:root{color-scheme:dark;--bg:#080713;--panel:rgba(20,16,39,.76);--line:rgba(196,177,255,.2);--text:#f1edff;--muted:#a59abf;--violet:#9b7aff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(94,57,171,.2),transparent 46%),linear-gradient(120deg,rgba(8,7,19,.1),rgba(8,7,19,.7));z-index:1}
+#stage{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+.top{position:fixed;z-index:3;top:28px;left:34px;right:34px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border:1px solid rgba(202,184,255,.55);border-radius:12px;display:grid;place-items:center;background:rgba(123,92,255,.16);box-shadow:0 0 28px rgba(123,92,255,.18);font-weight:800;color:#e8ddff}.brand strong{display:block;font-size:13px;letter-spacing:2.5px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
+.status{border:1px solid var(--line);border-radius:30px;padding:9px 14px;color:#cfc3f4;font-size:10px;letter-spacing:1.6px;background:rgba(15,12,30,.52);backdrop-filter:blur(16px)}
+.left{position:fixed;z-index:3;left:5vw;top:50%;transform:translateY(-42%);max-width:330px;pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#b8a4ff;margin-bottom:18px}.left h1{font-size:clamp(38px,5vw,68px);line-height:.98;letter-spacing:-3px;margin:0 0 18px;font-weight:650}.left p{font-size:14px;line-height:1.8;color:#b3a9cb;margin:0;max-width:290px}
+.hint{margin-top:32px!important;font-size:10px!important;letter-spacing:1.4px;color:#8f82b0!important}
+.panel{position:fixed;z-index:3;right:34px;bottom:32px;width:min(310px,calc(100vw - 40px));border:1px solid var(--line);border-radius:18px;background:var(--panel);backdrop-filter:blur(18px);padding:17px 18px;box-shadow:0 18px 70px rgba(0,0,0,.32)}
+.panel-top{display:flex;justify-content:space-between;align-items:center;color:#b9a9e3;font-size:9px;letter-spacing:2px}.live{color:#b6ffa9}.panel h2{margin:16px 0 7px;font-size:17px;font-weight:600}.panel p{font-size:12px;line-height:1.65;color:#a99fbe;margin:0;min-height:40px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.controls button{border:1px solid rgba(193,175,255,.22);color:#e6ddff;background:rgba(132,99,235,.13);padding:9px 12px;border-radius:10px;font-size:10px;letter-spacing:.8px;cursor:pointer;transition:.2s}.controls button:hover{background:rgba(132,99,235,.3);border-color:#9c80ff;transform:translateY(-1px)}.controls button:focus-visible{outline:2px solid #c6b0ff;outline-offset:3px}
+.footer{position:fixed;z-index:3;left:34px;bottom:34px;color:#766b91;font-size:9px;letter-spacing:2px}
+@media(max-width:700px){.top{top:16px;left:18px;right:18px}.status{font-size:8px;padding:8px 10px}.left{left:22px;top:26%;transform:none;max-width:250px}.left h1{font-size:43px}.left p{font-size:12px}.hint{margin-top:14px!important}.panel{right:14px;bottom:14px;width:calc(100vw - 28px);padding:13px 15px}.panel h2{margin:10px 0 4px}.panel p{min-height:32px}.controls{margin-top:10px}.footer{display:none}}
+@media(prefers-reduced-motion:reduce){.controls button{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Interactive three dimensional scene"></div>
+<header class="top"><div class="brand"><div class="mark">T</div><div><strong>TIA / DIMENSION LAB</strong><small>AN INTERACTIVE STUDY IN SPACE</small></div></div><div class="status">● REAL-TIME WEBGL</div></header>
+<main class="left"><div class="eyebrow">01 — EXPLORE THE UNKNOWN</div><h1>A little<br>dimension.</h1><p>A small universe of geometry, light and motion. Take control and see what is hiding between the layers.</p><p class="hint">DRAG TO ORBIT &nbsp;·&nbsp; SCROLL TO ZOOM<br>SELECT A NODE TO DISCOVER</p></main>
+<section class="panel" aria-live="polite"><div class="panel-top"><span>DIMENSION / INTERFACE</span><span class="live">● ONLINE</span></div><h2 id="info-title">The dimensional core</h2><p id="info-copy">A layered structure built from light, geometry and motion. Drag the scene to look around.</p><div class="controls"><button id="rotate">AUTO ROTATE: ON</button><button id="detail">DETAIL: ON</button><button id="reset">RESET VIEW</button></div></section>
+<div class="footer">DESIGNED & BUILT BY TAHA &nbsp; / &nbsp; 2026</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+const stage=document.getElementById('stage');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x080713);
+scene.fog=new THREE.FogExp2(0x080713,.025);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);
+camera.position.set(0,.15,9.3);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.35;
+stage.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0xb9a7ff,.72));
+const key=new THREE.PointLight(0xb99aff,95,24);key.position.set(3,4,5);scene.add(key);
+const rim=new THREE.PointLight(0x5938d4,110,22);rim.position.set(-4,-2,-3);scene.add(rim);
+const cyan=new THREE.PointLight(0x4e9aff,48,18);cyan.position.set(2,-4,1);scene.add(cyan);
+
+const world=new THREE.Group();scene.add(world);
+const core=new THREE.Group();world.add(core);
+const coreMat=new THREE.MeshPhysicalMaterial({color:0x9168ff,metalness:.72,roughness:.2,clearcoat:1,clearcoatRoughness:.12,emissive:0x24104f,emissiveIntensity:.42});
+const mainCore=new THREE.Mesh(new THREE.IcosahedronGeometry(1.05,2),coreMat);core.add(mainCore);
+const inner=new THREE.Mesh(new THREE.IcosahedronGeometry(.66,1),new THREE.MeshPhysicalMaterial({color:0xd9caff,metalness:.58,roughness:.18,transparent:true,opacity:.8,wireframe:true,emissive:0x5d35bd,emissiveIntensity:.8}));core.add(inner);
+const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.1,1),new THREE.MeshBasicMaterial({color:0xe9ddff,wireframe:true,transparent:true,opacity:.28}));core.add(wire);
+
+const rings=new THREE.Group();world.add(rings);
+const ringSpecs=[{r:1.75,t:.012,rx:1.14,ry:.22,rz:.35,c:0xbba0ff},{r:2.12,t:.009,rx:.24,ry:1.1,rz:-.48,c:0x8060e8},{r:2.42,t:.007,rx:.72,ry:.48,rz:.9,c:0x5d9bff},{r:1.45,t:.008,rx:1.48,ry:.85,rz:.1,c:0xe3d8ff}];
+ringSpecs.forEach(s=>{const m=new THREE.Mesh(new THREE.TorusGeometry(s.r,s.t,8,180),new THREE.MeshBasicMaterial({color:s.c,transparent:true,opacity:.75}));m.rotation.set(s.rx,s.ry,s.rz);rings.add(m)});
+const nodeData=[
+ {name:'Core / Structure',desc:'The heart of the scene: a faceted icosahedron wrapped in a second wireframe layer.'},
+ {name:'Orbit / Motion',desc:'Four orbital paths create depth and a moving coordinate system around the core.'},
+ {name:'Signal / Light',desc:'Small beacons mark points in the field. Select any node to inspect its layer.'},
+ {name:'Field / Particles',desc:'A cloud of distant points gives the scene scale and a sense of space.'},
+ {name:'Tia / Systems',desc:'A little visual signature for the Tia universe: systems, experiments and ideas.'}
+];
+const nodes=new THREE.Group();world.add(nodes);
+const nodeMeshes=[];
+nodeData.forEach((d,i)=>{const a=i/ nodeData.length*Math.PI*2;const p=new THREE.Vector3(Math.cos(a)*2.12,Math.sin(a*1.7)*.72,Math.sin(a)*1.8);const g=new THREE.Group();g.position.copy(p);const orb=new THREE.Mesh(new THREE.SphereGeometry(.075,20,20),new THREE.MeshStandardMaterial({color:i%2?0x78baff:0xe0d4ff,emissive:i%2?0x245dff:0x7143ff,emissiveIntensity:2,metalness:.25,roughness:.2}));g.add(orb);const halo=new THREE.Mesh(new THREE.TorusGeometry(.14,.006,6,40),new THREE.MeshBasicMaterial({color:0xc9b7ff,transparent:true,opacity:.8}));halo.rotation.x=Math.PI/2;g.add(halo);g.userData=d;nodes.add(g);nodeMeshes.push(g)});
+const particleCount=900;const positions=new Float32Array(particleCount*3);
+for(let i=0;i<particleCount;i++){const radius=3.1+Math.random()*5.5;const u=Math.random()*Math.PI*2;const v=Math.acos(2*Math.random()-1);positions[i*3]=radius*Math.sin(v)*Math.cos(u);positions[i*3+1]=radius*Math.cos(v);positions[i*3+2]=radius*Math.sin(v)*Math.sin(u)}
+const particleGeo=new THREE.BufferGeometry();particleGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+const particleMat=new THREE.PointsMaterial({color:0xbca7ff,size:.018,transparent:true,opacity:.68,sizeAttenuation:true});
+const particles=new THREE.Points(particleGeo,particleMat);world.add(particles);
+const grid=new THREE.GridHelper(18,36,0x563f91,0x281e45);grid.position.y=-3.25;grid.material.transparent=true;grid.material.opacity=.16;world.add(grid);
+
+const raycaster=new THREE.Raycaster();const pointer=new THREE.Vector2();let dragging=false;let moved=false;let lastX=0;let lastY=0;let autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches;let details=true;let targetZoom=9.3;
+let targetRotationX=0;let targetRotationY=0;
+const title=document.getElementById('info-title');const copy=document.getElementById('info-copy');
+function showInfo(data){title.textContent=data.name;copy.textContent=data.desc}
+renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;moved=false;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX;const dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>2)moved=true;targetRotationY+=dx*.006;targetRotationX+=dy*.004;lastX=e.clientX;lastY=e.clientY});
+renderer.domElement.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;if(!moved){pointer.x=(e.clientX/innerWidth)*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(nodeMeshes,true);if(hits.length){let item=hits[0].object;while(item.parent&&!item.userData.name)item=item.parent;if(item.userData.name)showInfo(item.userData)}}});
+renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();targetZoom=THREE.MathUtils.clamp(targetZoom+e.deltaY*.006,5.6,13)},{passive:false});
+document.getElementById('rotate').addEventListener('click',()=>{autoRotate=!autoRotate;document.getElementById('rotate').textContent='AUTO ROTATE: '+(autoRotate?'ON':'OFF')});
+document.getElementById('detail').addEventListener('click',()=>{details=!details;wire.visible=details;inner.visible=details;particles.material.size=details?.018:.012;document.getElementById('detail').textContent='DETAIL: '+(details?'ON':'OFF')});
+document.getElementById('reset').addEventListener('click',()=>{targetRotationX=0;targetRotationY=0;targetZoom=9.3;showInfo({name:'The dimensional core',desc:'A layered structure built from light, geometry and motion. Drag the scene to look around.'})});
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();const dt=Math.min(clock.getDelta(),.04);if(autoRotate&&!dragging)targetRotationY+=dt*.11;world.rotation.y=THREE.MathUtils.damp(world.rotation.y,targetRotationY,4,dt);world.rotation.x=THREE.MathUtils.damp(world.rotation.x,targetRotationX,4,dt);rings.rotation.z=Math.sin(t*.18)*.08;rings.rotation.y=t*.045;core.rotation.y=t*.12;core.rotation.x=Math.sin(t*.22)*.12;mainCore.rotation.z=t*.08;inner.rotation.y=-t*.16;particles.rotation.y=t*.008;nodeMeshes.forEach((n,i)=>{n.position.y+=Math.sin(t*1.15+i*1.8)*.0008;n.children[0].scale.setScalar(1+Math.sin(t*2+i)*.12)});camera.position.z=THREE.MathUtils.damp(camera.position.z,targetZoom,4,dt);camera.lookAt(0,0,0);renderer.render(scene,camera)}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8))});
+</script>
+</body>
+</html>
