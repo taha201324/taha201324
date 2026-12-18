@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
-  <title id="title">Taha T emblem</title>
-  <defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e4dcff"/><stop offset=".5" stop-color="#9c7aff"/><stop offset="1" stop-color="#6240dc"/></linearGradient><filter id="g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  <g filter="url(#g)" stroke-linejoin="round"><path d="M70 154L112 108H400L442 154H326V353L256 421L186 353V154Z" fill="#17102e" stroke="#7651ef" stroke-width="12"/><path d="M94 150H418L393 125H119Z" fill="url(#v)"/><path d="M186 171H230V338L186 382Z" fill="url(#v)"/><path d="M282 171H326V338L282 382Z" fill="#8d68ff"/><path d="M186 171H326V215H186Z" fill="url(#v)"/><path d="M320 260H375V306L326 353" fill="none" stroke="#e7ddff" stroke-width="13"/><circle cx="375" cy="260" r="16" fill="#eee7ff" stroke="#8a64ff" stroke-width="8"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+<title id="t">Taha 3D cube mark</title><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#eee8ff"/><stop offset="1" stop-color="#9b75ff"/></linearGradient><linearGradient id="b" x2="1" y2="1"><stop stop-color="#a98aff"/><stop offset="1" stop-color="#5733ca"/></linearGradient><linearGradient id="c" x2="1" y2="1"><stop stop-color="#805be9"/><stop offset="1" stop-color="#24144f"/></linearGradient></defs>
+<path d="M256 30L472 152V360L256 482L40 360V152Z" fill="#0c0a19" stroke="#8f6bff" stroke-width="5"/>
+<path d="M256 74L421 168L256 263L91 168Z" fill="url(#a)"/><path d="M91 168L256 263V444L91 349Z" fill="url(#b)"/><path d="M421 168L256 263V444L421 349Z" fill="url(#c)"/>
+<path d="M256 74V263M91 168L256 263L421 168M256 263V444" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>
+<path d="M192 139H322L301 163H236V204H280V229H211V163H192Z" fill="#fff"/>
 </svg>
