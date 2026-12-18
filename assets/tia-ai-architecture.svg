@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Tia AI model pipeline</title><desc id="desc">UTF-8 text is converted into byte tokens, passed through a decoder-only Transformer, and used for next-token generation through a local API.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090813"/><stop offset="1" stop-color="#17102c"/></linearGradient>
+    <linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9ceff"/><stop offset=".52" stop-color="#9577ff"/><stop offset="1" stop-color="#6245df"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#b7a7ff" stroke-opacity=".06"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a88bff"/></marker>
+  </defs>
+  <rect width="1200" height="430" rx="24" fill="url(#bg)"/><rect width="1200" height="430" rx="24" fill="url(#grid)"/>
+  <text x="56" y="58" fill="#c9b8ff" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4">TIA AI / MODEL PIPELINE</text>
+  <text x="56" y="91" fill="#8f85a9" font-family="Arial,sans-serif" font-size="14" letter-spacing="1.5">A small decoder-only Transformer research baseline</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <g transform="translate(55 155)"><rect width="220" height="170" rx="16" fill="#171329" stroke="#7c61d9" stroke-opacity=".75"/><circle cx="110" cy="48" r="24" fill="#2c2051" stroke="#9d83ff"/><path d="M96 48h28M110 34v28" stroke="#d7caff" stroke-width="3" stroke-linecap="round"/><text x="110" y="103" fill="#f2edff" font-size="19" font-weight="700">UTF-8 TEXT</text><text x="110" y="130" fill="#a9a0c4" font-size="13">Persian · English · symbols</text><text x="110" y="151" fill="#8b7ab8" font-size="11">INPUT CORPUS</text></g>
+    <g transform="translate(350 155)"><rect width="220" height="170" rx="16" fill="#171329" stroke="#7c61d9" stroke-opacity=".75"/><g fill="none" stroke="#bba8ff" stroke-width="2"><rect x="76" y="26" width="18" height="28" rx="4"/><rect x="101" y="26" width="18" height="28" rx="4"/><rect x="126" y="26" width="18" height="28" rx="4"/></g><g fill="#a98dff"><circle cx="85" cy="40" r="3"/><circle cx="110" cy="40" r="3"/><circle cx="135" cy="40" r="3"/></g><text x="110" y="103" fill="#f2edff" font-size="19" font-weight="700">BYTE TOKENIZER</text><text x="110" y="130" fill="#a9a0c4" font-size="13">Deterministic UTF-8 bytes</text><text x="110" y="151" fill="#8b7ab8" font-size="11">TOKEN IDS</text></g>
+    <g transform="translate(645 155)"><rect width="220" height="170" rx="16" fill="#1c1536" stroke="url(#v)" stroke-width="2"/><g stroke="#bdaaff" stroke-width="2" fill="#37246e"><rect x="77" y="23" width="66" height="17" rx="5"/><rect x="77" y="47" width="66" height="17" rx="5"/><rect x="77" y="71" width="66" height="17" rx="5"/></g><path d="M110 40v7M110 64v7" stroke="#e1d7ff" stroke-width="2"/><text x="110" y="119" fill="#f2edff" font-size="18" font-weight="700">TRANSFORMER</text><text x="110" y="143" fill="#b9acd9" font-size="12">Causal decoder blocks</text></g>
+    <g transform="translate(940 155)"><rect width="205" height="170" rx="16" fill="#171329" stroke="#7c61d9" stroke-opacity=".75"/><circle cx="102" cy="50" r="28" fill="#2c2051" stroke="#9d83ff"/><path d="M90 50h24M102 38v24" stroke="#d7caff" stroke-width="3" stroke-linecap="round"/><text x="102" y="103" fill="#f2edff" font-size="18" font-weight="700">NEXT BYTE</text><text x="102" y="130" fill="#a9a0c4" font-size="13">Generation</text><text x="102" y="151" fill="#8b7ab8" font-size="11">LOCAL API</text></g>
+  </g>
+  <g fill="none" stroke="#a88bff" stroke-width="2.5" marker-end="url(#arrow)"><path d="M280 240H338"/><path d="M575 240H633"/><path d="M870 240H928"/></g>
+  <text x="600" y="383" fill="#c5b7e9" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" letter-spacing="1.2">TRAINING FROM RANDOM INITIALIZATION · PYTORCH · LOCAL INFERENCE</text>
+</svg>
