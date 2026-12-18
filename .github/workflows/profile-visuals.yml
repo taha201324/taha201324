@@ -21,7 +21,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout profile repository
         uses: actions/checkout@v4
@@ -53,6 +53,37 @@ jobs:
             exit 0
           fi
           git commit -m "chore: update animated profile visuals"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+
+          # GitHub-hosted runners can occasionally lose outbound HTTPS connectivity.
+          # Retry the push with increasing delays and resync if main moved meanwhile.
+          delays=(5 10 20 30 45 60 60 60)
+          for attempt in "${!delays[@]}"; do
+            echo "Push attempt $((attempt + 1))/${#delays[@]}"
+
+            if git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 push origin HEAD:main; then
+              echo "Generated visuals pushed successfully."
+              exit 0
+            fi
+
+            echo "::warning::Push attempt $((attempt + 1)) failed; checking remote state."
+
+            if git fetch --prune origin main; then
+              if ! git merge-base --is-ancestor origin/main HEAD; then
+                echo "Remote main advanced; rebasing generated visuals."
+                if ! git rebase origin/main; then
+                  git rebase --abort || true
+                  echo "::error::Could not rebase generated visuals onto origin/main."
+                  exit 1
+                fi
+              fi
+            else
+              echo "::warning::Could not fetch origin/main yet; will retry."
+            fi
+
+            delay="${delays[$attempt]}"
+            echo "Waiting ${delay}s before the next push attempt."
+            sleep "$delay"
+          done
+
+          echo "::error::Push failed after all retry attempts."
+          exit 1
