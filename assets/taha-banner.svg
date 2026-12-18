@@ -1,40 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500" role="img" aria-labelledby="title desc">
-  <title id="title">TAHA | Independent Software Developer</title>
-  <desc id="desc">A dark violet technology banner with a custom T emblem and labels for AI, systems, software and science.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#070710"/><stop offset=".55" stop-color="#0c0a1b"/><stop offset="1" stop-color="#080711"/></linearGradient>
-    <linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e1d7ff"/><stop offset=".48" stop-color="#a78aff"/><stop offset="1" stop-color="#6847eb"/></linearGradient>
-    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#bcaaff" stroke-opacity=".055"/></pattern>
-    <filter id="glow" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="12" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  </defs>
-  <rect width="1600" height="500" rx="24" fill="url(#bg)"/><rect width="1600" height="500" rx="24" fill="url(#grid)"/>
-  <path d="M0 50H220L254 84H350L420 14H760M0 420H82L144 482H330L376 436H830M1600 65H1510L1476 31H1408M1600 390H1514L1458 446H1324" fill="none" stroke="#845cff" stroke-width="2" stroke-opacity=".7"/>
-  <path d="M55 120H300M54 375H235M1315 108H1545M1360 380H1535" stroke="#9977ff" stroke-opacity=".35"/>
-  <g fill="#a98aff"><circle cx="350" cy="84" r="4"/><circle cx="760" cy="14" r="4"/><circle cx="144" cy="482" r="4"/><circle cx="1458" cy="446" r="4"/></g>
-  <g font-family="Arial,Helvetica,sans-serif">
-    <text x="155" y="205" fill="url(#v)" font-size="142" font-weight="800" letter-spacing="-5">TAHA</text>
-    <text x="162" y="272" fill="#f1edff" font-size="33" font-weight="600" letter-spacing="5">INDEPENDENT SOFTWARE DEVELOPER</text>
-    <text x="164" y="338" fill="#cfc3ff" font-size="24" letter-spacing="7">PYTHON / JAVASCRIPT / FLUTTER / AI</text>
-    <path d="M163 370H820" stroke="url(#v)" stroke-width="3"/>
-    <text x="164" y="418" fill="#a88bff" font-size="20" letter-spacing="5">FROM CURIOSITY TO WORKING SYSTEMS</text>
-  </g>
-  <g transform="translate(1190 252)">
-    <circle r="193" fill="#0c0919" fill-opacity=".5" stroke="#7553e8" stroke-opacity=".3" stroke-width="2"/>
-    <circle r="170" fill="none" stroke="#9b7aff" stroke-opacity=".35" stroke-width="1.5"/>
-    <circle r="145" fill="none" stroke="#9b7aff" stroke-opacity=".22" stroke-dasharray="3 9"/>
-    <path d="M0 -205V-175M0 175V205M-205 0H-175M175 0H205" stroke="#9e7bff" stroke-width="2"/>
-    <g filter="url(#glow)" stroke-linejoin="round">
-      <path d="M-144 -66L-112 -99H112L144 -66H44V94L0 139L-44 94V-66Z" fill="#211445" stroke="#714fe9" stroke-width="5"/>
-      <path d="M-122 -70H122L105 -87H-105Z" fill="url(#v)"/>
-      <path d="M-44 -52H-13V72L-44 103Z" fill="url(#v)"/><path d="M13 -52H44V72L13 103Z" fill="#8e6aff"/>
-      <path d="M-44 -52H44V-20H-44Z" fill="url(#v)"/>
-      <path d="M36 8L84 8L84 48L42 82" fill="none" stroke="#e1d7ff" stroke-width="7" stroke-linecap="square"/>
-      <circle cx="84" cy="8" r="10" fill="#e4dcff" stroke="#895fff" stroke-width="5"/>
-    </g>
-  </g>
-  <g font-family="Arial,Helvetica,sans-serif" fill="#d5c9ff" font-size="17" font-weight="700" letter-spacing="3">
-    <text x="1015" y="83">AI</text><text x="1350" y="83">SYSTEMS</text><text x="1010" y="445">SOFTWARE</text><text x="1358" y="445">SCIENCE</text>
-  </g>
-  <g fill="none" stroke="#9676ff" stroke-width="2" stroke-opacity=".75"><path d="M1036 94H1095L1120 124M1330 94H1275L1258 124M1035 427H1100L1120 394M1330 427H1274L1258 394"/></g>
-  <g fill="#cab8ff"><circle cx="1120" cy="124" r="4"/><circle cx="1258" cy="124" r="4"/><circle cx="1120" cy="394" r="4"/><circle cx="1258" cy="394" r="4"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="t d">
+<title id="t">TAHA | Software, systems and 3D</title><desc id="d">Midnight violet developer banner with an isometric three-dimensional cube and a clean technical grid.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#070711"/><stop offset=".55" stop-color="#15102b"/><stop offset="1" stop-color="#080713"/></linearGradient><linearGradient id="top" x2="1" y2="1"><stop stop-color="#eee8ff"/><stop offset="1" stop-color="#9872ff"/></linearGradient><linearGradient id="left" x2="1" y2="1"><stop stop-color="#a98aff"/><stop offset="1" stop-color="#5634c8"/></linearGradient><linearGradient id="right" x2="1" y2="1"><stop stop-color="#7955e4"/><stop offset="1" stop-color="#24134d"/></linearGradient><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#c3b4ff" stroke-opacity=".07"/></pattern><filter id="glow"><feGaussianBlur stdDeviation="20"/></filter></defs>
+<rect width="1600" height="520" rx="26" fill="url(#bg)"/><rect width="1600" height="520" rx="26" fill="url(#grid)"/>
+<g fill="none" stroke="#9d7aff" stroke-opacity=".32"><path d="M0 90H280L340 150H610M0 430H190L250 370H560M1600 92H1450L1390 152H1200M1600 420H1450L1390 360H1190"/><path d="M0 260H210M1390 260H1600"/></g>
+<g font-family="Arial,Helvetica,sans-serif"><text x="150" y="215" fill="#f3efff" font-size="118" font-weight="800" letter-spacing="-5">TAHA</text><text x="158" y="280" fill="#c6b5ff" font-size="30" font-weight="700" letter-spacing="5">INDEPENDENT SOFTWARE DEVELOPER</text><text x="160" y="348" fill="#a99bca" font-size="23" letter-spacing="4">PYTHON · JAVASCRIPT · FLUTTER · AI</text><path d="M160 382H780" stroke="#8d69ff" stroke-width="3"/><text x="160" y="430" fill="#dcd3ff" font-size="18" letter-spacing="4">BUILDING WORLDS, TOOLS &amp; SYSTEMS</text></g>
+<ellipse cx="1195" cy="420" rx="210" ry="32" fill="#8b63ff" opacity=".25" filter="url(#glow)"/>
+<g stroke="#e8e0ff" stroke-opacity=".8" stroke-width="3" stroke-linejoin="round"><path d="M1195 65L1410 187L1195 310L980 187Z" fill="url(#top)"/><path d="M980 187L1195 310V474L980 351Z" fill="url(#left)"/><path d="M1410 187L1195 310V474L1410 351Z" fill="url(#right)"/></g>
+<path d="M1195 65V310M980 187L1195 310L1410 187M1195 310V474" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+<path d="M1115 143H1274L1248 172H1172V219H1223V248H1143V172H1115Z" fill="#fff"/>
+<g fill="#c8b7ff" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" letter-spacing="3"><text x="1000" y="55">DESIGN</text><text x="1370" y="95">SYSTEMS</text><text x="990" y="495">ENGINEERING</text></g>
 </svg>
